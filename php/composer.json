@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/apple-maps",
+  "description": "PHP client for Crawlora's hosted Apple Maps API. Access place search and lookup, geocoding, directions, transit, and curated guides.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "apple-maps",
+    "apple-maps-api",
+    "apple-maps-scraper",
+    "apple-maps-data",
+    "apple-maps-place-search-lookup",
+    "apple-maps-geocoding",
+    "apple-maps-directions",
+    "apple-maps-transit",
+    "apple-maps-curated-guides"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\AppleMaps\\": "src/Crawlora/AppleMaps/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\AppleMaps\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=apple-maps-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-apple-maps",
+    "docs": "https://github.com/Crawlora-org/crawlora-apple-maps/blob/main/php/README.md"
+  }
+}
