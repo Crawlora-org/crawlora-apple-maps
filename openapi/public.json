@@ -1,0 +1,3392 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Accolade": {
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Address": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "county": {
+          "type": "string"
+        },
+        "neighborhood": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "state_code": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Amenity": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "present": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.AutocompleteResponse": {
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Suggestion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.BrowseCategory": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/applemaps.BrowseCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Category": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.DayHours": {
+      "properties": {
+        "close": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "open": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.DirectionsResponse": {
+      "properties": {
+        "depart_at": {
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/definitions/applemaps.LatLng"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/applemaps.LatLng"
+        },
+        "routes": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Route"
+          },
+          "type": "array"
+        },
+        "via": {
+          "items": {
+            "$ref": "#/definitions/applemaps.LatLng"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.ETA": {
+      "properties": {
+        "distance_meters": {
+          "type": "integer"
+        },
+        "duration_historic_seconds": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "duration_static_seconds": {
+          "type": "integer"
+        },
+        "transport": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.ETAResponse": {
+      "properties": {
+        "destination": {
+          "$ref": "#/definitions/applemaps.LatLng"
+        },
+        "etas": {
+          "items": {
+            "$ref": "#/definitions/applemaps.ETA"
+          },
+          "type": "array"
+        },
+        "origin": {
+          "$ref": "#/definitions/applemaps.LatLng"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.EVCharging": {
+      "properties": {
+        "available": {
+          "type": "integer"
+        },
+        "plugs": {
+          "items": {
+            "$ref": "#/definitions/applemaps.EVPlug"
+          },
+          "type": "array"
+        },
+        "status": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.EVPlug": {
+      "properties": {
+        "available": {
+          "type": "integer"
+        },
+        "connector": {
+          "type": "string"
+        },
+        "connector_type": {
+          "type": "string"
+        },
+        "power_kw": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Editorial": {
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Fact": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.FilterGroup": {
+      "properties": {
+        "match": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/applemaps.FilterOption"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.FilterOption": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideCity": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideItem": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "place": {
+          "$ref": "#/definitions/applemaps.Place"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideRegion": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideCity"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideResponse": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item_total": {
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideItem"
+          },
+          "type": "array"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Photo"
+          },
+          "type": "array"
+        },
+        "publisher": {
+          "$ref": "#/definitions/applemaps.PublisherSummary"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideSection": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideCity"
+          },
+          "type": "array"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "publishers": {
+          "items": {
+            "$ref": "#/definitions/applemaps.PublisherSummary"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuideSummary": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item_total": {
+          "type": "integer"
+        },
+        "last_modified": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "publisher": {
+          "$ref": "#/definitions/applemaps.PublisherSummary"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuidesCitiesResponse": {
+      "properties": {
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideRegion"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuidesHomeResponse": {
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/applemaps.GuideCity"
+        },
+        "featured": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSection"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuidesLookupResponse": {
+      "properties": {
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuidesNearbyResponse": {
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/applemaps.GuideCity"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.GuidesPublishersResponse": {
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/applemaps.GuideCity"
+        },
+        "publishers": {
+          "items": {
+            "$ref": "#/definitions/applemaps.PublisherSummary"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.LatLng": {
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Link": {
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Photo": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Place": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "address_info": {
+          "$ref": "#/definitions/applemaps.Address"
+        },
+        "alt_phones": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Category"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "hours": {
+          "items": {
+            "$ref": "#/definitions/applemaps.DayHours"
+          },
+          "type": "array"
+        },
+        "hours_type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "place_id": {
+          "type": "string"
+        },
+        "price_level": {
+          "type": "integer"
+        },
+        "price_max": {
+          "type": "integer"
+        },
+        "price_symbol": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "rating_max": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PlacePhotosResponse": {
+      "properties": {
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Photo"
+          },
+          "type": "array"
+        },
+        "place": {
+          "$ref": "#/definitions/applemaps.PlaceRef"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PlaceRef": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PlaceResponse": {
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "accolades": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Accolade"
+          },
+          "type": "array"
+        },
+        "address": {
+          "type": "string"
+        },
+        "address_info": {
+          "$ref": "#/definitions/applemaps.Address"
+        },
+        "alt_phones": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "amenities": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Amenity"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Category"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "claim_url": {
+          "type": "string"
+        },
+        "closed_since": {
+          "type": "string"
+        },
+        "container_place_id": {
+          "type": "string"
+        },
+        "cover_photo_url": {
+          "type": "string"
+        },
+        "editorial": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Editorial"
+          },
+          "type": "array"
+        },
+        "ev_charging": {
+          "$ref": "#/definitions/applemaps.EVCharging"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Fact"
+          },
+          "type": "array"
+        },
+        "guide_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hours": {
+          "items": {
+            "$ref": "#/definitions/applemaps.DayHours"
+          },
+          "type": "array"
+        },
+        "hours_type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Link"
+          },
+          "type": "array"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "neighborhoods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "parent_place": {
+          "$ref": "#/definitions/applemaps.PlaceRef"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Photo"
+          },
+          "type": "array"
+        },
+        "place_id": {
+          "type": "string"
+        },
+        "price_level": {
+          "type": "integer"
+        },
+        "price_max": {
+          "type": "integer"
+        },
+        "price_symbol": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "rating_max": {
+          "type": "integer"
+        },
+        "related_place_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Review"
+          },
+          "type": "array"
+        },
+        "service_hours": {
+          "items": {
+            "$ref": "#/definitions/applemaps.ServiceHours"
+          },
+          "type": "array"
+        },
+        "summary_line": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "trailheads": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Trailhead"
+          },
+          "type": "array"
+        },
+        "transit": {
+          "$ref": "#/definitions/applemaps.TransitInfo"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/applemaps.Venue"
+        },
+        "venue_directory": {
+          "items": {
+            "$ref": "#/definitions/applemaps.VenueDirectory"
+          },
+          "type": "array"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PlacesResponse": {
+      "properties": {
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/applemaps.PlaceResponse"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PublisherResponse": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideCity"
+          },
+          "type": "array"
+        },
+        "city_filter": {
+          "$ref": "#/definitions/applemaps.GuideCity"
+        },
+        "guide_count": {
+          "type": "integer"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.PublisherSummary": {
+      "properties": {
+        "guide_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Region": {
+      "properties": {
+        "east": {
+          "type": "number"
+        },
+        "north": {
+          "type": "number"
+        },
+        "south": {
+          "type": "number"
+        },
+        "west": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.ReverseGeocodeResponse": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "address_info": {
+          "$ref": "#/definitions/applemaps.Address"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "matched_latitude": {
+          "type": "number"
+        },
+        "matched_longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/definitions/applemaps.Region"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Review": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream review key the typed fields do not model,\nmirroring the upstream component value.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_max": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Route": {
+      "properties": {
+        "avoids_highways": {
+          "type": "boolean"
+        },
+        "avoids_tolls": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "distance_meters": {
+          "type": "integer"
+        },
+        "duration_freeflow_seconds": {
+          "type": "integer"
+        },
+        "duration_historic_seconds": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "legs": {
+          "items": {
+            "$ref": "#/definitions/applemaps.RouteLeg"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "traffic": {
+          "type": "string"
+        },
+        "transport": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.RouteLeg": {
+      "properties": {
+        "distance_meters": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "items": {
+              "format": "float64",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/definitions/applemaps.RouteStep"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.RouteStep": {
+      "properties": {
+        "distance_meters": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "maneuver": {
+          "type": "string"
+        },
+        "road": {
+          "type": "string"
+        },
+        "shield": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.SearchResponse": {
+      "properties": {
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/applemaps.FilterGroup"
+          },
+          "type": "array"
+        },
+        "guides": {
+          "items": {
+            "$ref": "#/definitions/applemaps.GuideSummary"
+          },
+          "type": "array"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Place"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "region": {
+          "$ref": "#/definitions/applemaps.Region"
+        },
+        "relocated": {
+          "type": "boolean"
+        },
+        "total_found": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.ServiceHours": {
+      "properties": {
+        "hours": {
+          "items": {
+            "$ref": "#/definitions/applemaps.DayHours"
+          },
+          "type": "array"
+        },
+        "hours_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Suggestion": {
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "place": {
+          "$ref": "#/definitions/applemaps.Place"
+        },
+        "place_id": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Trailhead": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "photo_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.TransitDeparture": {
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "headsign": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "line_id": {
+          "type": "string"
+        },
+        "live": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "scheduled": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "stop_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.TransitDeparturesResponse": {
+      "properties": {
+        "departures": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitDeparture"
+          },
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitLine"
+          },
+          "type": "array"
+        },
+        "place": {
+          "$ref": "#/definitions/applemaps.PlaceRef"
+        },
+        "stop_name": {
+          "type": "string"
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitSystem"
+          },
+          "type": "array"
+        },
+        "ttl_seconds": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.TransitInfo": {
+      "properties": {
+        "departures": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitDeparture"
+          },
+          "type": "array"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitLine"
+          },
+          "type": "array"
+        },
+        "stop_name": {
+          "type": "string"
+        },
+        "systems": {
+          "items": {
+            "$ref": "#/definitions/applemaps.TransitSystem"
+          },
+          "type": "array"
+        },
+        "ttl_seconds": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.TransitLine": {
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shield": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string"
+        },
+        "type": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.TransitSystem": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.Venue": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/definitions/applemaps.VenueLevel"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.VenueBrowseResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "directory": {
+          "items": {
+            "$ref": "#/definitions/applemaps.VenueDirectory"
+          },
+          "type": "array"
+        },
+        "levels": {
+          "items": {
+            "$ref": "#/definitions/applemaps.VenueLevel"
+          },
+          "type": "array"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/applemaps.Place"
+          },
+          "type": "array"
+        },
+        "total_found": {
+          "type": "integer"
+        },
+        "venue": {
+          "$ref": "#/definitions/applemaps.PlaceRef"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.VenueDirectory": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/applemaps.VenueDirectoryEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.VenueDirectoryEntry": {
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.VenueLevel": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ordinal": {
+          "type": "integer"
+        },
+        "short_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.autocompleteResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.AutocompleteResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.CategoriesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.directionsResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.DirectionsResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.etaResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.ETAResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guideResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuideResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guidesCitiesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuidesCitiesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guidesHomeResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuidesHomeResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guidesLookupResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuidesLookupResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guidesNearbyResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuidesNearbyResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.guidesPublishersResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.GuidesPublishersResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.placePhotosResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.PlacePhotosResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.placeResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.PlaceResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.placesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.PlacesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.publisherResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.PublisherResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.reverseGeocodeResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.ReverseGeocodeResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.SearchResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.transitDeparturesResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.TransitDeparturesResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "applemaps.venueBrowseResponseDoc": {
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/applemaps.VenueBrowseResponse"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/apple-maps/autocomplete": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Apple Maps typeahead suggestions for a partial query near a coordinate: query completions, matching businesses (resolved to the same place summary the search endpoint returns, with the place ID the place endpoint takes), and addresses.",
+        "operationId": "apple-maps-autocomplete",
+        "parameters": [
+          {
+            "description": "Partial search text to complete",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "blue bot"
+          },
+          {
+            "description": "Center latitude the suggestions are biased to",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Center longitude the suggestions are biased to",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+            "in": "query",
+            "name": "span",
+            "type": "number",
+            "x-example": 0.05
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.autocompleteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Apple Maps search suggestions for a partial query",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the \"Find Nearby\" browse categories Apple Maps offers for an area (for example Restaurants, Coffee Shops, Gas Stations, Hotels, Parking, Grocery Stores), each with the key and name the category-search endpoint takes. The set is location-aware.",
+        "operationId": "apple-maps-categories",
+        "parameters": [
+          {
+            "description": "Center latitude",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Center longitude",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+            "in": "query",
+            "name": "span",
+            "type": "number",
+            "x-example": 0.05
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Apple Maps browse categories for an area",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/category-search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns places in one browse category near a coordinate without a keyword, in the same shape as the search endpoint (place summaries, region, relocation flag, and the refinement filters block). The category is a name from the categories endpoint for the same area (case-insensitive) or its key; an unknown name returns 400 listing the categories available there. Filters and sort work exactly as on the search endpoint.",
+        "operationId": "apple-maps-category-search",
+        "parameters": [
+          {
+            "description": "Category name (e.g. Coffee Shops, Restaurants) or key from /apple-maps/categories for the same area",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "Coffee Shops"
+          },
+          {
+            "description": "Search center latitude",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Search center longitude",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Search viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+            "in": "query",
+            "name": "span",
+            "type": "number",
+            "x-example": 0.05
+          },
+          {
+            "description": "Max places returned. Defaults to 25, maximum 100.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Comma-separated filter keys from the filters block of an unfiltered category search for the same category and area. Unknown keys return 400 listing the available keys. Costs a second upstream call.",
+            "in": "query",
+            "name": "filters",
+            "type": "string",
+            "x-example": "OPEN_NOW"
+          },
+          {
+            "description": "Result order. Costs a second upstream call.",
+            "enum": [
+              "best_match",
+              "distance",
+              "ratings"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "ratings"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse one Apple Maps category near a coordinate",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/directions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Apple Maps routes between an origin and a destination, with optional intermediate stops, for driving, walking, or cycling. Each route carries its name, whether it is Apple's main or an alternate route, distance, live/historic/free-flow durations, toll and highway flags, Apple's route description and traffic note, and per-leg turn-by-turn steps (maneuver, road, shield, instruction text, distance, duration); detail=full adds each leg's path as coordinates. Departure time and avoid-tolls/highways/stairs preferences are supported. Transit routing is not available.",
+        "operationId": "apple-maps-directions",
+        "parameters": [
+          {
+            "description": "Origin latitude",
+            "in": "query",
+            "name": "origin_latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Origin longitude",
+            "in": "query",
+            "name": "origin_longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Destination latitude",
+            "in": "query",
+            "name": "destination_latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.8199
+          },
+          {
+            "description": "Destination longitude",
+            "in": "query",
+            "name": "destination_longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4783
+          },
+          {
+            "description": "Intermediate stops as lat,lng pairs separated by |, at most 8",
+            "in": "query",
+            "name": "via",
+            "type": "string",
+            "x-example": "37.7955,-122.3937"
+          },
+          {
+            "description": "Travel mode. Defaults to driving.",
+            "enum": [
+              "driving",
+              "walking",
+              "cycling"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string",
+            "x-example": "driving"
+          },
+          {
+            "description": "Driving only: prefer routes without tolls",
+            "in": "query",
+            "name": "avoid_tolls",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Driving only: prefer routes without highways",
+            "in": "query",
+            "name": "avoid_highways",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Walking only: prefer routes without stairs",
+            "in": "query",
+            "name": "avoid_stairs",
+            "type": "boolean",
+            "x-example": false
+          },
+          {
+            "description": "Departure time as RFC 3339 for traffic-aware estimates. Defaults to now.",
+            "in": "query",
+            "name": "depart_at",
+            "type": "string",
+            "x-example": "2026-09-07T08:30:00Z"
+          },
+          {
+            "description": "How much of each route to return. Defaults to steps.",
+            "enum": [
+              "summary",
+              "steps",
+              "full"
+            ],
+            "in": "query",
+            "name": "detail",
+            "type": "string",
+            "x-example": "steps"
+          },
+          {
+            "description": "Language for road names and instructions as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.directionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Apple Maps driving, walking, or cycling directions",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/eta": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Apple Maps travel-time estimates between an origin and a destination: for each transport type Apple reports (driving always; walking when requested), the live best estimate, the historic and free-flow durations, and the route distance. Cheaper than the directions endpoint when only the time and distance are needed. Apple has no cycling ETA; use the directions endpoint for cycling.",
+        "operationId": "apple-maps-eta",
+        "parameters": [
+          {
+            "description": "Origin latitude",
+            "in": "query",
+            "name": "origin_latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Origin longitude",
+            "in": "query",
+            "name": "origin_longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Destination latitude",
+            "in": "query",
+            "name": "destination_latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.8199
+          },
+          {
+            "description": "Destination longitude",
+            "in": "query",
+            "name": "destination_longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4783
+          },
+          {
+            "description": "Travel mode. Defaults to driving.",
+            "enum": [
+              "driving",
+              "walking"
+            ],
+            "in": "query",
+            "name": "mode",
+            "type": "string",
+            "x-example": "driving"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.etaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Apple Maps travel-time estimates between two points",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Apple Guides home page for the Worldwide scope or one city: the featured guide, the guide carousels (expert recommendations, latest, and similar rows), the city shortcut list, and the browse-by-publisher list. Each guide carries its id (the value the guide endpoint takes), title, description, last-modified time, place count, cover photo, source link, and publisher; each publisher carries its id, name, subtitle, website, and guide count.",
+        "operationId": "apple-maps-guides",
+        "parameters": [
+          {
+            "description": "City id from /apple-maps/guides/cities. Omit for the Worldwide guides home.",
+            "in": "query",
+            "name": "city_id",
+            "type": "string",
+            "x-example": "8077516530309122779"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guidesHomeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Apple Guides home page worldwide or for one city",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/cities": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Apple Guides city picker: every region (North America, Europe, Australia, and any Apple adds) with the cities it publishes guides for, each with its id, country, coordinates, and cover photo. Pass a city id to the guides home, publishers, or publisher endpoints to scope them to that city; omit it for the Worldwide scope.",
+        "operationId": "apple-maps-guides-cities",
+        "parameters": [
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Region and city names follow it. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guidesCitiesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the regions and cities Apple Guides cover",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/guide": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Apple Guide (curated collection) by id: title, description, last-modified time, cover photos, source link, publisher, and every place in the guide with the publisher's blurb for it plus the place's Apple place ID, name, category, coordinates, address, phone, website, rating, price level, hours, and photo.",
+        "operationId": "apple-maps-guide",
+        "parameters": [
+          {
+            "description": "Guide id: from the guides home, a publisher page, a place's guide_ids, or the curated= value in a maps.apple.com/guides URL",
+            "in": "query",
+            "name": "guide_id",
+            "required": true,
+            "type": "string",
+            "x-example": "13100041759208417726"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guideResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Apple Guide with its places",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/lookup": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns guide summaries (id, title, description, last-modified time, place count, cover photo, source link) for up to 20 guide ids in one call, for example the guide_ids a place carries. Ids Apple does not return are listed in not_found. Publisher details are not part of this lookup; use the guide endpoint for a single guide's publisher and places.",
+        "operationId": "apple-maps-guides-lookup",
+        "parameters": [
+          {
+            "description": "Comma-separated Apple guide ids, 1 to 20",
+            "in": "query",
+            "name": "guide_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "13100041759208417726,17954826775154719886"
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guidesLookupResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve up to 20 Apple Guide ids to guide summaries",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/nearby": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the guides Apple suggests for the area around a coordinate (\"Guides We Love\" for that location) as guide summaries, plus the Apple Guides city the area belongs to (with the city id the guides home endpoint takes). A coordinate outside any guides city returns an empty list.",
+        "operationId": "apple-maps-guides-nearby",
+        "parameters": [
+          {
+            "description": "Latitude of the area",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Longitude of the area",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+            "in": "query",
+            "name": "span",
+            "type": "number",
+            "x-example": 0.05
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guidesNearbyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Apple Guides curated for the area around a coordinate",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/publisher": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Apple Guides publisher by id: name, subtitle, website, guide count, the cities the publisher offers as filters, and its guides (each with id, title, description, last-modified time, place count, cover photo, and source link). Pass one of the publisher's own city ids as city_id to return only the guides for that city.",
+        "operationId": "apple-maps-guides-publisher",
+        "parameters": [
+          {
+            "description": "Publisher id: from the guides home or publishers list, a guide's publisher.id, or the publisher= value in a maps.apple.com/guides URL",
+            "in": "query",
+            "name": "publisher_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1706564968711360917"
+          },
+          {
+            "description": "Restrict to one city: an id from this publisher's own cities list",
+            "in": "query",
+            "name": "city_id",
+            "type": "string",
+            "x-example": "18366846785603624515"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.publisherResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Apple Guides publisher and its guides",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/guides/publishers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Apple Guides \"Browse by Publisher\" list for the Worldwide scope or one city, sorted by name: each publisher's id (the value the publisher endpoint takes), name, subtitle, website, and number of guides. With no city_id this is the complete enumeration of every publisher Apple lists, usable as the id lookup table for the publisher endpoint.",
+        "operationId": "apple-maps-guides-publishers",
+        "parameters": [
+          {
+            "description": "City id from /apple-maps/guides/cities. Omit for the Worldwide publisher list.",
+            "in": "query",
+            "name": "city_id",
+            "type": "string",
+            "x-example": "8077516530309122779"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.guidesPublishersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Apple Guides publishers worldwide or for one city",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/place": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Apple Maps place by its place ID: name, type, category taxonomy, coordinates, formatted and structured address, phone numbers, website, rating and review count, price level, weekly opening hours, amenities (payment, accessibility, parking, and similar yes/no attributes), photos, review snippets (text, rating, time, source link and an extras object with the reviewer identity and every other upstream review key), the business-claim link, and the IDs of Apple Guides that include the place. Accepts either the external place ID (starts with I, the place-id= value in a maps.apple.com/place URL) or the numeric ID from a search result.",
+        "operationId": "apple-maps-place",
+        "parameters": [
+          {
+            "description": "Apple place ID: external form (I594FECA0B369D14A) or numeric id from a search result",
+            "in": "query",
+            "name": "place_id",
+            "required": true,
+            "type": "string",
+            "x-example": "I594FECA0B369D14A"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, ja-JP, de-DE. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code selecting Apple's regional catalog. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.placeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Apple Maps place's full detail",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/place/photos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns all of a place's photos (the place endpoint caps at 20): the business cover photo first when present, then the hero photo, then every categorized photo with its category (Food & Drink, Interior, Exterior, ...), width and height.",
+        "operationId": "apple-maps-place-photos",
+        "parameters": [
+          {
+            "description": "Apple place ID (external I... form or numeric id)",
+            "in": "query",
+            "name": "place_id",
+            "required": true,
+            "type": "string",
+            "x-example": "I594FECA0B369D14A"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.placePhotosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every photo Apple Maps carries for a place",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/places": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the same full detail as the place endpoint for up to 20 place IDs in a single upstream call, plus the list of requested IDs Apple did not return. Accepts the external I... form and the numeric id interchangeably.",
+        "operationId": "apple-maps-places",
+        "parameters": [
+          {
+            "description": "Comma-separated Apple place ids, 1 to 20",
+            "in": "query",
+            "name": "place_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "I594FECA0B369D14A,243355970509228267"
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.placesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get full detail for up to 20 Apple Maps places in one call",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/reverse-geocode": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Apple Maps' address record for a coordinate: the matched place name and type (an address, street, or area of interest such as a neighborhood), the formatted and structured address, the matched center, the IANA timezone, and the display region.",
+        "operationId": "apple-maps-reverse-geocode",
+        "parameters": [
+          {
+            "description": "Latitude to reverse-geocode",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Longitude to reverse-geocode",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.reverseGeocodeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Reverse-geocode a coordinate with Apple Maps",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Apple Maps places matching a keyword, business name, category, or street address near a coordinate. Each place carries its Apple place ID (the value the place endpoint takes), name, category, coordinates, formatted and structured address, phone, website, rating and review count, price level, weekly opening hours, and a hero photo. Apple returns a bounded set per viewport (around 25 places for the default span) with no pagination; widen the span or move the center to cover more area. When nothing matches near the center Apple may relocate the search to a default region, reported by relocated=true and the region bounds. The response's filters block lists the refinement chips Apple offers for this query and area (open now, top rated, in guides, cuisines, price bands, amenities, accolades, sort); pass their keys back as filters and sort to refine the same search.",
+        "operationId": "apple-maps-search",
+        "parameters": [
+          {
+            "description": "Keyword, business name, category, or street address to search for",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "coffee"
+          },
+          {
+            "description": "Search center latitude",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 37.7749
+          },
+          {
+            "description": "Search center longitude",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.4194
+          },
+          {
+            "description": "Search viewport size in degrees of latitude/longitude around the center. Defaults to 0.05 (roughly a 5km box); minimum 0.001, maximum 5.",
+            "in": "query",
+            "name": "span",
+            "type": "number",
+            "x-example": 0.05
+          },
+          {
+            "description": "Max places returned. Defaults to 25, maximum 100.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US, ja-JP, de-DE. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code selecting Apple's regional catalog. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Comma-separated filter keys from the filters block of an unfiltered search for the same query and area, e.g. OPEN_NOW, TOP_RATED, FEATURED_IN_GUIDES, PRICE_RANGE_MODERATE, modern_pizza_restaurant, ACCEPTS_CREDIT_CARDS. Unknown keys return 400 listing the available keys. Costs a second upstream search.",
+            "in": "query",
+            "name": "filters",
+            "type": "string",
+            "x-example": "OPEN_NOW,modern_pizza_restaurant"
+          },
+          {
+            "description": "Result order. Costs a second upstream search.",
+            "enum": [
+              "best_match",
+              "distance",
+              "ratings"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "ratings"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Apple Maps places near a coordinate",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/transit-departures": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a transit stop or station's systems (e.g. BART, Muni Metro), lines (name, shield, color), and the upcoming departures Apple Maps shows, each with the line, headsign, direction, scheduled and live times, and real-time status. Takes the stop's Apple place ID (find stops with the search endpoint, e.g. a station name). A place that is not a transit stop returns 404.",
+        "operationId": "apple-maps-transit-departures",
+        "parameters": [
+          {
+            "description": "Apple place ID of a transit stop or station (external I... form or numeric id)",
+            "in": "query",
+            "name": "place_id",
+            "required": true,
+            "type": "string",
+            "x-example": "5261664738367631956"
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.transitDeparturesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a transit stop's lines and live departures from Apple Maps",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    },
+    "/apple-maps/venue/browse": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an indoor venue's directory (mall, airport, stadium: categories such as Clothes, Shoes, Food, All Shops with their subcategories and levels) and, when a category is given, the places inside the venue for that category with the same summary shape as search. Find venues with the search endpoint; a place without a directory returns 404, an unknown category returns 400 listing the available ones.",
+        "operationId": "apple-maps-venue-browse",
+        "parameters": [
+          {
+            "description": "Apple place ID of the venue (external I... form or numeric id)",
+            "in": "query",
+            "name": "place_id",
+            "required": true,
+            "type": "string",
+            "x-example": "14643260860569849804"
+          },
+          {
+            "description": "Directory category or subcategory to browse, by name (case-insensitive) or key from the venue's directory. Omit to list the directory only.",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "Clothes"
+          },
+          {
+            "description": "Max places returned. Defaults to 25, maximum 100.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en-US"
+          },
+          {
+            "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/applemaps.venueBrowseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the stores and places inside a venue on Apple Maps",
+        "tags": [
+          "apple-maps"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "apple-maps"
+    }
+  ]
+}

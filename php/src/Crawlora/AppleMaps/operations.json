@@ -1,0 +1,1604 @@
+{
+  "platform": "apple-maps",
+  "operationCount": 19,
+  "operationIds": [
+    "apple-maps-autocomplete",
+    "apple-maps-categories",
+    "apple-maps-category-search",
+    "apple-maps-directions",
+    "apple-maps-eta",
+    "apple-maps-guide",
+    "apple-maps-guides",
+    "apple-maps-guides-cities",
+    "apple-maps-guides-lookup",
+    "apple-maps-guides-nearby",
+    "apple-maps-guides-publisher",
+    "apple-maps-guides-publishers",
+    "apple-maps-place",
+    "apple-maps-place-photos",
+    "apple-maps-places",
+    "apple-maps-reverse-geocode",
+    "apple-maps-search",
+    "apple-maps-transit-departures",
+    "apple-maps-venue-browse"
+  ],
+  "methods": {
+    "autocomplete": "apple-maps-autocomplete",
+    "categories": "apple-maps-categories",
+    "category_search": "apple-maps-category-search",
+    "directions": "apple-maps-directions",
+    "eta": "apple-maps-eta",
+    "guides": "apple-maps-guides",
+    "guides_cities": "apple-maps-guides-cities",
+    "guide": "apple-maps-guide",
+    "guides_lookup": "apple-maps-guides-lookup",
+    "guides_nearby": "apple-maps-guides-nearby",
+    "guides_publisher": "apple-maps-guides-publisher",
+    "guides_publishers": "apple-maps-guides-publishers",
+    "place": "apple-maps-place",
+    "place_photos": "apple-maps-place-photos",
+    "places": "apple-maps-places",
+    "reverse_geocode": "apple-maps-reverse-geocode",
+    "search": "apple-maps-search",
+    "transit_departures": "apple-maps-transit-departures",
+    "venue_browse": "apple-maps-venue-browse"
+  },
+  "operations": {
+    "apple-maps-autocomplete": {
+      "id": "apple-maps-autocomplete",
+      "method": "GET",
+      "path": "/apple-maps/autocomplete",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search text to complete",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "blue bot"
+        },
+        {
+          "description": "Center latitude the suggestions are biased to",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Center longitude the suggestions are biased to",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+          "in": "query",
+          "name": "span",
+          "type": "number",
+          "x-example": 0.05
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-categories": {
+      "id": "apple-maps-categories",
+      "method": "GET",
+      "path": "/apple-maps/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Center latitude",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Center longitude",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+          "in": "query",
+          "name": "span",
+          "type": "number",
+          "x-example": 0.05
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-category-search": {
+      "id": "apple-maps-category-search",
+      "method": "GET",
+      "path": "/apple-maps/category-search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filters",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "best_match",
+            "distance",
+            "ratings"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category name (e.g. Coffee Shops, Restaurants) or key from /apple-maps/categories for the same area",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "Coffee Shops"
+        },
+        {
+          "description": "Search center latitude",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Search center longitude",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Search viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+          "in": "query",
+          "name": "span",
+          "type": "number",
+          "x-example": 0.05
+        },
+        {
+          "description": "Max places returned. Defaults to 25, maximum 100.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Comma-separated filter keys from the filters block of an unfiltered category search for the same category and area. Unknown keys return 400 listing the available keys. Costs a second upstream call.",
+          "in": "query",
+          "name": "filters",
+          "type": "string",
+          "x-example": "OPEN_NOW"
+        },
+        {
+          "description": "Result order. Costs a second upstream call.",
+          "enum": [
+            "best_match",
+            "distance",
+            "ratings"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "ratings"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-directions": {
+      "id": "apple-maps-directions",
+      "method": "GET",
+      "path": "/apple-maps/directions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "origin_latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "origin_longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "destination_latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "destination_longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "via",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "cycling"
+          ]
+        },
+        {
+          "name": "avoid_tolls",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "avoid_highways",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "avoid_stairs",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "depart_at",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "summary",
+            "steps",
+            "full"
+          ]
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Origin latitude",
+          "in": "query",
+          "name": "origin_latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Origin longitude",
+          "in": "query",
+          "name": "origin_longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Destination latitude",
+          "in": "query",
+          "name": "destination_latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.8199
+        },
+        {
+          "description": "Destination longitude",
+          "in": "query",
+          "name": "destination_longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4783
+        },
+        {
+          "description": "Intermediate stops as lat,lng pairs separated by |, at most 8",
+          "in": "query",
+          "name": "via",
+          "type": "string",
+          "x-example": "37.7955,-122.3937"
+        },
+        {
+          "description": "Travel mode. Defaults to driving.",
+          "enum": [
+            "driving",
+            "walking",
+            "cycling"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string",
+          "x-example": "driving"
+        },
+        {
+          "description": "Driving only: prefer routes without tolls",
+          "in": "query",
+          "name": "avoid_tolls",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Driving only: prefer routes without highways",
+          "in": "query",
+          "name": "avoid_highways",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Walking only: prefer routes without stairs",
+          "in": "query",
+          "name": "avoid_stairs",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Departure time as RFC 3339 for traffic-aware estimates. Defaults to now.",
+          "in": "query",
+          "name": "depart_at",
+          "type": "string",
+          "x-example": "2026-09-07T08:30:00Z"
+        },
+        {
+          "description": "How much of each route to return. Defaults to steps.",
+          "enum": [
+            "summary",
+            "steps",
+            "full"
+          ],
+          "in": "query",
+          "name": "detail",
+          "type": "string",
+          "x-example": "steps"
+        },
+        {
+          "description": "Language for road names and instructions as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-eta": {
+      "id": "apple-maps-eta",
+      "method": "GET",
+      "path": "/apple-maps/eta",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "origin_latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "origin_longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "destination_latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "destination_longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "mode",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Origin latitude",
+          "in": "query",
+          "name": "origin_latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Origin longitude",
+          "in": "query",
+          "name": "origin_longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Destination latitude",
+          "in": "query",
+          "name": "destination_latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.8199
+        },
+        {
+          "description": "Destination longitude",
+          "in": "query",
+          "name": "destination_longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4783
+        },
+        {
+          "description": "Travel mode. Defaults to driving.",
+          "enum": [
+            "driving",
+            "walking"
+          ],
+          "in": "query",
+          "name": "mode",
+          "type": "string",
+          "x-example": "driving"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides": {
+      "id": "apple-maps-guides",
+      "method": "GET",
+      "path": "/apple-maps/guides",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "City id from /apple-maps/guides/cities. Omit for the Worldwide guides home.",
+          "in": "query",
+          "name": "city_id",
+          "type": "string",
+          "x-example": "8077516530309122779"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides-cities": {
+      "id": "apple-maps-guides-cities",
+      "method": "GET",
+      "path": "/apple-maps/guides/cities",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Region and city names follow it. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guide": {
+      "id": "apple-maps-guide",
+      "method": "GET",
+      "path": "/apple-maps/guides/guide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "guide_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Guide id: from the guides home, a publisher page, a place's guide_ids, or the curated= value in a maps.apple.com/guides URL",
+          "in": "query",
+          "name": "guide_id",
+          "required": true,
+          "type": "string",
+          "x-example": "13100041759208417726"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides-lookup": {
+      "id": "apple-maps-guides-lookup",
+      "method": "GET",
+      "path": "/apple-maps/guides/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "guide_ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Apple guide ids, 1 to 20",
+          "in": "query",
+          "name": "guide_ids",
+          "required": true,
+          "type": "string",
+          "x-example": "13100041759208417726,17954826775154719886"
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides-nearby": {
+      "id": "apple-maps-guides-nearby",
+      "method": "GET",
+      "path": "/apple-maps/guides/nearby",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude of the area",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Longitude of the area",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Viewport size in degrees around the center. Defaults to 0.05; minimum 0.001, maximum 5.",
+          "in": "query",
+          "name": "span",
+          "type": "number",
+          "x-example": 0.05
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides-publisher": {
+      "id": "apple-maps-guides-publisher",
+      "method": "GET",
+      "path": "/apple-maps/guides/publisher",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "publisher_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publisher id: from the guides home or publishers list, a guide's publisher.id, or the publisher= value in a maps.apple.com/guides URL",
+          "in": "query",
+          "name": "publisher_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1706564968711360917"
+        },
+        {
+          "description": "Restrict to one city: an id from this publisher's own cities list",
+          "in": "query",
+          "name": "city_id",
+          "type": "string",
+          "x-example": "18366846785603624515"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-guides-publishers": {
+      "id": "apple-maps-guides-publishers",
+      "method": "GET",
+      "path": "/apple-maps/guides/publishers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "city_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "City id from /apple-maps/guides/cities. Omit for the Worldwide publisher list.",
+          "in": "query",
+          "name": "city_id",
+          "type": "string",
+          "x-example": "8077516530309122779"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, fr-FR. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-place": {
+      "id": "apple-maps-place",
+      "method": "GET",
+      "path": "/apple-maps/place",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Apple place ID: external form (I594FECA0B369D14A) or numeric id from a search result",
+          "in": "query",
+          "name": "place_id",
+          "required": true,
+          "type": "string",
+          "x-example": "I594FECA0B369D14A"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, ja-JP, de-DE. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code selecting Apple's regional catalog. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-place-photos": {
+      "id": "apple-maps-place-photos",
+      "method": "GET",
+      "path": "/apple-maps/place/photos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Apple place ID (external I... form or numeric id)",
+          "in": "query",
+          "name": "place_id",
+          "required": true,
+          "type": "string",
+          "x-example": "I594FECA0B369D14A"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-places": {
+      "id": "apple-maps-places",
+      "method": "GET",
+      "path": "/apple-maps/places",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Apple place ids, 1 to 20",
+          "in": "query",
+          "name": "place_ids",
+          "required": true,
+          "type": "string",
+          "x-example": "I594FECA0B369D14A,243355970509228267"
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-reverse-geocode": {
+      "id": "apple-maps-reverse-geocode",
+      "method": "GET",
+      "path": "/apple-maps/reverse-geocode",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude to reverse-geocode",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Longitude to reverse-geocode",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Display language as a BCP 47 tag. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-search": {
+      "id": "apple-maps-search",
+      "method": "GET",
+      "path": "/apple-maps/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "span",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filters",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "best_match",
+            "distance",
+            "ratings"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword, business name, category, or street address to search for",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "coffee"
+        },
+        {
+          "description": "Search center latitude",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 37.7749
+        },
+        {
+          "description": "Search center longitude",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.4194
+        },
+        {
+          "description": "Search viewport size in degrees of latitude/longitude around the center. Defaults to 0.05 (roughly a 5km box); minimum 0.001, maximum 5.",
+          "in": "query",
+          "name": "span",
+          "type": "number",
+          "x-example": 0.05
+        },
+        {
+          "description": "Max places returned. Defaults to 25, maximum 100.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US, ja-JP, de-DE. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code selecting Apple's regional catalog. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Comma-separated filter keys from the filters block of an unfiltered search for the same query and area, e.g. OPEN_NOW, TOP_RATED, FEATURED_IN_GUIDES, PRICE_RANGE_MODERATE, modern_pizza_restaurant, ACCEPTS_CREDIT_CARDS. Unknown keys return 400 listing the available keys. Costs a second upstream search.",
+          "in": "query",
+          "name": "filters",
+          "type": "string",
+          "x-example": "OPEN_NOW,modern_pizza_restaurant"
+        },
+        {
+          "description": "Result order. Costs a second upstream search.",
+          "enum": [
+            "best_match",
+            "distance",
+            "ratings"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "ratings"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-transit-departures": {
+      "id": "apple-maps-transit-departures",
+      "method": "GET",
+      "path": "/apple-maps/transit-departures",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Apple place ID of a transit stop or station (external I... form or numeric id)",
+          "in": "query",
+          "name": "place_id",
+          "required": true,
+          "type": "string",
+          "x-example": "5261664738367631956"
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "apple-maps-venue-browse": {
+      "id": "apple-maps-venue-browse",
+      "method": "GET",
+      "path": "/apple-maps/venue/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Apple place ID of the venue (external I... form or numeric id)",
+          "in": "query",
+          "name": "place_id",
+          "required": true,
+          "type": "string",
+          "x-example": "14643260860569849804"
+        },
+        {
+          "description": "Directory category or subcategory to browse, by name (case-insensitive) or key from the venue's directory. Omit to list the directory only.",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "Clothes"
+        },
+        {
+          "description": "Max places returned. Defaults to 25, maximum 100.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Display language as a BCP 47 tag, e.g. en-US. Defaults to en-US.",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en-US"
+        },
+        {
+          "description": "Two-letter ISO 3166-1 country code. Defaults to US.",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
